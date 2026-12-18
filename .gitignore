@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.sqlite3*
+backend/.secret
+backend/media/
+.vscode/
+*.log
+backend/staticfiles/
+.ruff_cache/

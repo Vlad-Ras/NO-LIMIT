@@ -1,0 +1,263 @@
+.shell {
+  width: min(92%, 1320px);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.top,
+nav,
+footer,
+.meta,
+.votes,
+.watch form {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  justify-content: space-between;
+}
+.top {
+  min-height: 84px;
+}
+.brand {
+  font: 950 italic clamp(23px, 2.4vw, 36px)/1 var(--display);
+  letter-spacing: -0.08em;
+  transform: skewX(-7deg);
+  color: white;
+}
+.brand span,
+.intro strong {
+  color: var(--acid);
+}
+.search {
+  position: relative;
+  width: min(34%, 430px);
+}
+.search input {
+  padding: 10px 48px 10px 16px;
+}
+.search button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 46px;
+}
+main.shell {
+  min-height: calc(100vh - 190px);
+  padding: 28px 0 70px;
+}
+footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.hero {
+  background: #121c26 url('../assets/ride.jpg') center 53% / cover;
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(340px, 34vw, 500px);
+}
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #06122175;
+  z-index: -1;
+}
+.intro {
+  padding: 5%;
+  text-transform: uppercase;
+}
+.intro strong {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+.intro h1 {
+  font-size: clamp(38px, 6.1vw, 90px);
+  line-height: 1.04;
+  transform: skewX(-7deg);
+  font-weight: 900;
+  margin: 16px 0 32px;
+  letter-spacing: -0.065em;
+}
+.intro em {
+  font-style: normal;
+}
+.intro .cta {
+  text-transform: none;
+}
+.section-title {
+  margin: 40px 0 20px;
+}
+.empty {
+  padding: 22px 0;
+  border-block: 1px solid var(--line);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 22px;
+  margin-top: 24px;
+}
+.tile,
+.cover,
+.cover img {
+  display: block;
+  width: 100%;
+}
+.cover {
+  position: relative;
+  background: black;
+}
+.cover img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.cover svg {
+  position: absolute;
+  bottom: 15px;
+  left: 16px;
+  filter: drop-shadow(0 1px 5px #000);
+}
+.tile h2 {
+  margin: 14px 0 6px;
+  font-size: 19px;
+}
+.action {
+  color: var(--acid);
+}
+.panel {
+  display: grid;
+  gap: 22px;
+  margin: 4vh auto;
+  max-width: 510px;
+}
+.panel h1 {
+  margin: 0 0 14px;
+}
+.panel input {
+  margin-top: 8px;
+}
+.panel a {
+  justify-self: center;
+}
+.watch {
+  max-width: 1040px;
+  margin: auto;
+}
+video {
+  width: 100%;
+  display: block;
+  background: black;
+  max-height: 65vh;
+  aspect-ratio: 16/9;
+}
+.watch h1 {
+  font-size: clamp(21px, 2vw, 32px);
+  margin: 24px 0 8px;
+}
+.watch h2 {
+  margin: 30px 0 20px;
+  font-size: 21px;
+}
+.meta {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+  flex-wrap: wrap;
+}
+.votes,
+.watch form {
+  gap: 10px;
+}
+.votes button {
+  padding: 8px 14px;
+  background: #26282a;
+  color: white;
+}
+.votes button[aria-pressed='true'] {
+  background: var(--acid);
+  color: #101113;
+}
+.comment {
+  margin: 24px 0;
+}
+.comment small {
+  margin-left: 10px;
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  nav,
+  .top {
+    gap: 14px;
+  }
+  .top {
+    flex-wrap: wrap;
+    padding: 16px 0;
+  }
+  .search {
+    width: auto;
+    flex: 1;
+    min-width: 180px;
+  }
+}
+@media (max-width: 680px) {
+  .top {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+  nav {
+    justify-self: end;
+    font-size: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .search {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .cta,
+  .votes button {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  .votes button {
+    gap: 6px;
+  }
+  .hero {
+    min-height: 320px;
+    background-position: 66% center;
+  }
+  .intro h1 {
+    font-size: 9.6vw;
+  }
+  .intro strong {
+    font-size: 11px;
+  }
+  main.shell {
+    padding-top: 16px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .section-title {
+    margin: 26px 0 16px;
+  }
+  .meta {
+    gap: 12px;
+  }
+  .panel {
+    margin: 24px auto;
+  }
+  .watch form {
+    flex-wrap: wrap;
+  }
+  footer {
+    font-size: 12px;
+  }
+}
