@@ -3,6 +3,7 @@ import { api, date } from '../api'
 import { Play } from 'lucide-react'
 
 export default function VideoList({ query = '', moderate = false }) {
+  const Heading = moderate || query ? 'h2' : 'h3'
   const [videos, setVideos] = useState(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(null)
@@ -38,7 +39,7 @@ export default function VideoList({ query = '', moderate = false }) {
         ) : moderate ? (
           'Нет роликов для проверки.'
         ) : (
-          'Видео пока нет. Здесь появятся первые публикации.'
+          'Пока нет опубликованных видео.'
         )}
       </p>
     )
@@ -53,10 +54,10 @@ export default function VideoList({ query = '', moderate = false }) {
                 <img loading="lazy" src={'/cover/' + video.id + '/'} alt="" />
                 <Play size={24} fill="currentColor" />
               </div>
-              <h2>
+              <Heading>
                 {video.hidden && <span>Скрыто · </span>}
                 {video.title}
-              </h2>
+              </Heading>
               <small>
                 {video.author} · {date(video.created)}
               </small>

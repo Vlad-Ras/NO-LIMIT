@@ -16,6 +16,7 @@
 body,
 h1,
 h2,
+h3,
 p {
   margin: 0;
 }
@@ -29,7 +30,7 @@ a {
 a:hover,
 p a,
 em,
-.tile h2 span,
+.tile span,
 .watch > a {
   color: var(--acid);
 }
@@ -82,7 +83,8 @@ input {
   outline-offset: 3px;
 }
 h1,
-h2 {
+h2,
+h3 {
   font: 700 clamp(24px, 3vw, 42px)/1.2 var(--display);
   letter-spacing: -0.04em;
 }

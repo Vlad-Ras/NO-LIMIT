@@ -9,9 +9,8 @@ export default function Home({ user }) {
           <div className="intro">
             <strong>Экстремальный спорт</strong>
             <h1>
-              Покажи
-              <br />
-              свой <em>заезд</em>
+              Заезды
+              <br />и <em>трюки</em>
             </h1>
             <a
               className="cta"
@@ -23,7 +22,7 @@ export default function Home({ user }) {
         </section>
       )}
       {query ? (
-        <h1>Поиск «{query}»</h1>
+        <h1>Результаты поиска по запросу «{query}»</h1>
       ) : (
         <h2 className="section-title">Новые видео</h2>
       )}

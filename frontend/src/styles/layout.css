@@ -121,7 +121,7 @@ footer {
   left: 16px;
   filter: drop-shadow(0 1px 5px #000);
 }
-.tile h2 {
+.tile :is(h2, h3) {
   margin: 14px 0 6px;
   font-size: 19px;
 }

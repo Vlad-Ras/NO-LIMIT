@@ -19,7 +19,9 @@ export async function api(path, body) {
     if (response.status === 404) throw new Error('Ролик недоступен.')
     if (response.status === 403)
       throw new Error('Нет доступа. Обновите страницу и проверьте вход.')
-    throw new Error(data?.error || 'Сервер не смог обработать запрос.')
+    throw new Error(
+      data?.error || 'Не удалось выполнить запрос. Попробуйте ещё раз.',
+    )
   }
   if (data.csrf) csrf = data.csrf
   return data

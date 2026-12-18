@@ -87,7 +87,7 @@ export default function Watch({ user, id }) {
           </span>
         )}
       </div>
-      <h2>Обсуждение · {video.comments.length}</h2>
+      <h2>Комментарии · {video.comments.length}</h2>
       {user.username ? (
         <form onSubmit={comment}>
           <input

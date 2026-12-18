@@ -38,7 +38,7 @@ export default function Upload({ user }) {
         />
       </label>
       <label>
-        Видео MP4 или WebM до 250 МБ
+        Видео в формате MP4 или WebM, до 250 МБ
         <input
           type="file"
           name="video"
@@ -50,7 +50,7 @@ export default function Upload({ user }) {
       {error && <p role="alert">{error}</p>}
       <button className="cta" disabled={busy}>
         <UploadCloud size={20} />
-        {busy ? 'Загружаем и создаём обложку…' : 'Опубликовать'}
+        {busy ? 'Загружаем видео…' : 'Опубликовать'}
       </button>
     </form>
   )

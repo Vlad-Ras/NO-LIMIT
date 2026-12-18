@@ -1,3 +1,5 @@
+from typing import ClassVar
+
 from django.conf import settings
 from django.db import models
 
@@ -11,7 +13,7 @@ class Video(models.Model):
     created = models.DateTimeField('Загружено', auto_now_add=True)
 
     class Meta:
-        ordering = ['-created']
+        ordering: ClassVar = ['-created']
         verbose_name = 'ролик'
         verbose_name_plural = 'ролики'
 
@@ -25,7 +27,7 @@ class Vote(models.Model):
     value = models.SmallIntegerField(choices=[(1, 'Нравится'), (-1, 'Не нравится')])
 
     class Meta:
-        constraints = [models.UniqueConstraint(fields=['video', 'user'], name='one_vote')]
+        constraints = (models.UniqueConstraint(fields=['video', 'user'], name='one_vote'),)
 
 
 class Comment(models.Model):
@@ -35,4 +37,4 @@ class Comment(models.Model):
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ['-created']
+        ordering: ClassVar = ['-created']

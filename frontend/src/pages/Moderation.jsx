@@ -7,7 +7,7 @@ export default function Moderation({ user }) {
       <h1>Модерация</h1>
       <p>
         Скрытые видео доступны только модераторам.{' '}
-        <a href="/admin/siteapp/video/">Открыть админку Django</a>
+        <a href="/admin/siteapp/video/">Управление роликами</a>
       </p>
       <VideoList moderate />
     </>

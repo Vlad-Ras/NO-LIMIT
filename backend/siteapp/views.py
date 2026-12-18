@@ -3,7 +3,13 @@ import re
 from django.conf import settings
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db.models import Count, Q
-from django.http import FileResponse, HttpResponse, JsonResponse, StreamingHttpResponse
+from django.http import (
+    FileResponse,
+    Http404,
+    HttpResponse,
+    JsonResponse,
+    StreamingHttpResponse,
+)
 from django.shortcuts import get_object_or_404
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
@@ -35,13 +41,13 @@ def moderation(request):
 
 
 def video_data(video):
-    return dict(
-        id=video.pk,
-        title=video.title,
-        author=video.author.username,
-        created=video.created,
-        hidden=video.hidden,
-    )
+    return {
+        'id': video.pk,
+        'title': video.title,
+        'author': video.author.username,
+        'created': video.created,
+        'hidden': video.hidden,
+    }
 
 
 @never_cache
@@ -50,7 +56,8 @@ def feed(request):
     query = request.GET.get('q', '').strip()[:120]
     videos = available(request.user)
     if query:
-        videos = videos.filter(title__icontains=query)
+        # В SQLite поиск LIKE не учитывает регистр только для ASCII.
+        videos = videos.filter(title__iregex=re.escape(query))
     return JsonResponse({'videos': [video_data(video) for video in videos]})
 
 
@@ -81,7 +88,7 @@ def ratings(video, user):
 
 
 def comment_data(row):
-    return dict(id=row.pk, author=row.author.username, text=row.text, created=row.created)
+    return {'id': row.pk, 'author': row.author.username, 'text': row.text, 'created': row.created}
 
 
 @never_cache
@@ -145,9 +152,14 @@ def comment(request, pk):
 
 
 @never_cache
+@require_safe
 def cover(request, pk):
     video = get_object_or_404(available(request.user), pk=pk)
-    return FileResponse(video.cover.open(), content_type='image/jpeg')
+    try:
+        cover_file = video.cover.open()
+    except FileNotFoundError as exc:
+        raise Http404 from exc
+    return FileResponse(cover_file, content_type='image/jpeg')
 
 
 def chunks(file, start, length):
@@ -165,7 +177,10 @@ def chunks(file, start, length):
 @require_safe
 def stream(request, pk):
     video = get_object_or_404(available(request.user), pk=pk)
-    size = video.file.size
+    try:
+        size = video.file.size
+    except FileNotFoundError as exc:
+        raise Http404 from exc
     start, end = 0, size - 1
     interval = request.headers.get('Range')
     if interval:

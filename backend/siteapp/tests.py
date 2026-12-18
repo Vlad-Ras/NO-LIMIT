@@ -29,6 +29,21 @@ class VideoTests(TestCase):
             self.client.post('/api/upload/', {'video': clip, 'title': 'Заезд'})
         self.assertFalse(any(f.is_file() for f in Path(settings.MEDIA_ROOT).rglob('*')))
 
+    def test_search_cyrillic_and_literal_symbols(self):
+        Video.objects.create(title='Спуск (дубль 1)', author=self.user)
+        Video.objects.create(title='Спуск 2', author=self.user, hidden=True)
+        for query in ('СПУСК', 'спуск', '(дубль'):
+            result = self.client.get('/api/videos/', {'q': query})
+            self.assertEqual([row['title'] for row in result.json()['videos']], ['Спуск (дубль 1)'])
+
+    def test_missing_media(self):
+        video = Video.objects.create(
+            title='Спуск', author=self.user, file='clips/lost.mp4', cover='covers/lost.jpg'
+        )
+        for path in ('clip', 'cover'):
+            self.assertEqual(self.client.get(f'/{path}/{video.pk}/').status_code, 404)
+        self.assertEqual(self.client.post(f'/cover/{video.pk}/').status_code, 405)
+
     def test_invalid(self):
         fake = SimpleUploadedFile('fake.mp4', b'not video')
         self.assertEqual(
@@ -137,9 +152,11 @@ class VideoTests(TestCase):
 
     def test_account_and_csrf(self):
         client = Client(enforce_csrf_checks=True)
-        credentials = dict(
-            username='new_rider', password1='Snow+Ride974!', password2='Snow+Ride974!'
-        )
+        credentials = {
+            'username': 'new_rider',
+            'password1': 'Snow+Ride974!',
+            'password2': 'Snow+Ride974!',
+        }
         self.assertEqual(client.post('/api/register/', credentials).status_code, 403)
 
         def post(url, data):
@@ -151,11 +168,11 @@ class VideoTests(TestCase):
         self.assertEqual(post('/api/logout/', {}).status_code, 200)
         self.assertFalse(client.get('/api/session/').json()['username'])
         self.assertEqual(
-            post('/api/login/', dict(username='new_rider', password='wrong')).status_code, 400
+            post('/api/login/', {'username': 'new_rider', 'password': 'wrong'}).status_code, 400
         )
         self.assertEqual(
             post(
-                '/api/login/', dict(username='new_rider', password=credentials['password1'])
+                '/api/login/', {'username': 'new_rider', 'password': credentials['password1']}
             ).status_code,
             200,
         )

@@ -5,12 +5,12 @@ from .models import Video
 
 @admin.register(Video)
 class VideoAdmin(admin.ModelAdmin):
-    list_display = ['title', 'author', 'created', 'hidden']
-    list_editable = ['hidden']
-    list_filter = ['hidden']
-    search_fields = ['title', 'author__username']
-    fields = ['title', 'author', 'created', 'hidden']
-    readonly_fields = ['title', 'author', 'created']
+    list_display = ('title', 'author', 'created', 'hidden')
+    list_editable = ('hidden',)
+    list_filter = ('hidden',)
+    search_fields = ('title', 'author__username')
+    fields = ('title', 'author', 'created', 'hidden')
+    readonly_fields = ('title', 'author', 'created')
 
     def has_add_permission(self, request):
         return False

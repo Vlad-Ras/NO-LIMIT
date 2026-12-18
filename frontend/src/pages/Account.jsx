@@ -61,7 +61,7 @@ export default function Account({ signup }) {
           encodeURIComponent(target)
         }
       >
-        {signup ? 'Уже есть аккаунт' : 'Регистрация'}
+        {signup ? 'Уже есть аккаунт? Войти' : 'Регистрация'}
       </a>
     </form>
   )
