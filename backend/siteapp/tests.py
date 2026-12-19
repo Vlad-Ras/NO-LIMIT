@@ -189,3 +189,17 @@ class VideoTests(TestCase):
         self.assertEqual(Client().get(f'/api/videos/{video.pk}/').status_code, 404)
         self.assertFalse(self.client.post(url, {'hidden': '0'}).json()['hidden'])
         self.assertEqual(len(Client().get('/api/videos/').json()['videos']), 1)
+
+    def test_ratings_in_one_query(self):
+        from django.contrib.auth.models import AnonymousUser
+
+        from .views import ratings
+
+        video = Video.objects.create(title='Спуск', author=self.user)
+        other = User.objects.create_user('viewer')
+        Vote.objects.create(user=self.user, video=video, value=-1)
+        Vote.objects.create(user=other, video=video, value=1)
+        for viewer, mine in [(self.user, -1), (other, 1), (AnonymousUser(), None)]:
+            with self.assertNumQueries(1):
+                result = ratings(video, viewer)
+            self.assertEqual(result, {'likes': 1, 'dislikes': 1, 'mine': mine})

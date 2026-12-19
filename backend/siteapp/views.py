@@ -2,7 +2,7 @@ import re
 
 from django.conf import settings
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db.models import Count, Q
+from django.db.models import Count, Max, Q
 from django.http import (
     FileResponse,
     Http404,
@@ -75,16 +75,13 @@ def upload(request):
 
 
 def ratings(video, user):
-    votes = video.vote_set
-    totals = votes.aggregate(
-        likes=Count('pk', filter=Q(value=1)), dislikes=Count('pk', filter=Q(value=-1))
-    )
-    mine = (
-        votes.filter(user=user).values_list('value', flat=True).first()
-        if user.is_authenticated
-        else None
-    )
-    return {**totals, 'mine': mine}
+    fields = {
+        'likes': Count('pk', filter=Q(value=1)),
+        'dislikes': Count('pk', filter=Q(value=-1)),
+    }
+    if user.is_authenticated:
+        fields['mine'] = Max('value', filter=Q(user=user))
+    return {'mine': None, **video.vote_set.aggregate(**fields)}
 
 
 def comment_data(row):
