@@ -10,6 +10,14 @@ export default function Upload({ user }) {
   async function submit(e) {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
+    if (!data.get('title').trim()) {
+      setError('Введите название ролика.')
+      return
+    }
+    if (!data.get('video').size) {
+      setError('Выбран пустой файл. Выберите другое видео.')
+      return
+    }
     if (data.get('video').size > 250 * 1024 ** 2) {
       setError('Файл превышает 250 МБ.')
       return
@@ -25,7 +33,7 @@ export default function Upload({ user }) {
     }
   }
   return (
-    <form className="panel" onSubmit={submit}>
+    <form className="panel" onSubmit={submit} onChange={() => setError('')}>
       <h1>Загрузка</h1>
       <label>
         Название
