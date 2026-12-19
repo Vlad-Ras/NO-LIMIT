@@ -153,6 +153,8 @@ def comment(request, pk):
 def cover(request, pk):
     video = get_object_or_404(available(request.user), pk=pk)
     try:
+        if not video.cover:
+            raise Http404
         cover_file = video.cover.open()
     except FileNotFoundError as exc:
         raise Http404 from exc
@@ -175,6 +177,8 @@ def chunks(file, start, length):
 def stream(request, pk):
     video = get_object_or_404(available(request.user), pk=pk)
     try:
+        if not video.file:
+            raise Http404
         size = video.file.size
     except FileNotFoundError as exc:
         raise Http404 from exc

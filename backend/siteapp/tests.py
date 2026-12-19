@@ -203,3 +203,8 @@ class VideoTests(TestCase):
             with self.assertNumQueries(1):
                 result = ratings(video, viewer)
             self.assertEqual(result, {'likes': 1, 'dislikes': 1, 'mine': mine})
+
+    def test_empty_file_fields(self):
+        video = Video.objects.create(title='Без файлов', author=self.user)
+        for path in ('clip', 'cover'):
+            self.assertEqual(self.client.get(f'/{path}/{video.pk}/').status_code, 404)
