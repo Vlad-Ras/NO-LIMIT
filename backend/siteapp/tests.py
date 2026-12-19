@@ -208,3 +208,17 @@ class VideoTests(TestCase):
         video = Video.objects.create(title='Без файлов', author=self.user)
         for path in ('clip', 'cover'):
             self.assertEqual(self.client.get(f'/{path}/{video.pk}/').status_code, 404)
+
+    def test_head_returns_full_metadata(self):
+        video = Video.objects.create(
+            title='Склон', author=self.user, file=SimpleUploadedFile('ski.mp4', b'abcdef')
+        )
+        url = f'/clip/{video.pk}/'
+        response = self.client.head(url, HTTP_RANGE='bytes=1-2')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Content-Length'], '6')
+        self.assertNotIn('Content-Range', response)
+        self.assertEqual(b''.join(response.streaming_content), b'')
+        partial = self.client.get(url, HTTP_RANGE='bytes=1-2')
+        self.assertEqual(partial.status_code, 206)
+        self.assertEqual(b''.join(partial.streaming_content), b'bc')

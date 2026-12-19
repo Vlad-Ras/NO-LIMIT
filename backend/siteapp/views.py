@@ -183,7 +183,7 @@ def stream(request, pk):
     except FileNotFoundError as exc:
         raise Http404 from exc
     start, end = 0, size - 1
-    interval = request.headers.get('Range')
+    interval = request.headers.get('Range') if request.method == 'GET' else None
     if interval:
         match = re.fullmatch(r'bytes=([0-9]{0,16})-([0-9]{0,16})', interval)
         invalid = HttpResponse(status=416, headers={'Content-Range': f'bytes */{size}'})
